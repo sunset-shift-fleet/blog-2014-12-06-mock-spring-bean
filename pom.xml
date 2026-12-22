@@ -31,7 +31,7 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<start-class>net.lkrnac.blog.spyingonconfig.Application</start-class>
-		<java.version>1.8</java.version>
+		<java.version>17</java.version>
 	</properties>
 
 	<build>
@@ -39,6 +39,15 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<!-- Spring Framework 4.0.x repackaged cglib (org.springframework.cglib) calls
+					     ClassLoader.defineClass reflectively; Java 17 needs java.lang opened. -->
+					<argLine>--add-opens java.base/java.lang=ALL-UNNAMED</argLine>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
